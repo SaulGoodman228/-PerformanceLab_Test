@@ -1,15 +1,22 @@
+import sys
+
+
+def get_path(n:int, m:int) -> list:
+    path = []
+    pos = 0
+    while True:
+        path.append(pos + 1)
+        pos = (pos + m - 1) % n
+        if pos == 0:
+            break
+    return path
+
 
 def main():
-    n,m = int(input()), int(input())
+    n1, m1, n2, m2 = map(int, sys.argv[1:5])
+    result = get_path(n1, m1) + get_path(n2, m2)
+    print(''.join(map(str, result)))
 
-    steps = [1]
-
-    step = m
-    while step % n != 1:
-        steps.append(step%n if step%n!=0 else n)
-        step = (step + m-1)%n
-
-    print(steps)
 
 if __name__ == '__main__':
     main()

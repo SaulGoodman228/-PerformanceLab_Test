@@ -1,4 +1,5 @@
 from math import hypot
+import sys
 
 def elipse_distance(x: float, y:float, cx:float,
                     cy:float, rx:float, ry:float) -> float:
@@ -17,8 +18,7 @@ def elipse_distance(x: float, y:float, cx:float,
 
 
 def main():
-    ellipse_path = input()
-    dots_path = input()
+    ellipse_path, dots_path = sys.argv[1:3]
 
     with open(ellipse_path,'r') as file:
         x1,y1 = map(float,file.readline().split())
@@ -32,9 +32,9 @@ def main():
             x,y = map(float,d.split())
             ans = elipse_distance(x,y,x1,y1,x2,y2)
             if ans < 1:
-                print(0)
-            elif ans ==1:
                 print(1)
+            elif ans == 1:
+                print(0)
             else:
                 print(2)
 

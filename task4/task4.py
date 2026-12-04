@@ -1,27 +1,24 @@
+import sys
 
-def count_steps(l: list)->None:
-    """
-    Расчет шагов относительно медианы
-    :param l: Список переменных
-    :return:
-    """
-    l.sort()
-    print(l)
-    median = l[len(l)//2]
-    moves = sum(abs(x-median)for x in l)
 
-    if moves > 20:
-        print('20 ходов недостаточно для приведения всех элементов массива к одному числу')
-    else:
-        print(moves)
+def min_moves(nums: list) -> int:
+    s = sorted(nums)
+    median = s[len(s) // 2]
+    return sum(abs(x - median) for x in s)
 
 
 def main():
-    file_path = input()
-    nums = []
+    file_path = sys.argv[1]
     with open(file_path, 'r') as f:
         nums = [int(x) for x in f.read().split()]
-    count_steps(nums)
+
+    moves = min_moves(nums)
+
+    if moves > 20:
+        print('20 ходов недостаточно для приведения всех элементов массива к одному числу.')
+    else:
+        print(moves)
+
 
 if __name__ == '__main__':
     main()
